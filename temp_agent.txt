@@ -1,0 +1,49 @@
+﻿    async def process_query(self, query: str) -> QueryResponse:
+        try:
+            if not self.client:
+                # Mock response for demo
+                answer = f'Mock answer for: {query}'
+                sources = []
+            else:
+                # Decide if need RAG or direct answer
+                if self.needs_rag(query):
+                    context = self.rag.retrieve(query)
+                    prompt = self.build_prompt_with_context(query, context)
+                else:
+                    prompt = self.build_direct_prompt(query)
+
+                # Add memory
+                if self.session_id:
+                    history = self.memory.get(self.session_id, '')
+                    prompt = f'{history}\n{prompt}'
+
+                response = self.client.chat.completions.create(
+                    model=os.getenv('AZURE_OPENAI_DEPLOYMENT', 'gpt-4'),
+                    messages=[{'role': 'user', 'content': prompt}],
+                    tools=self.get_tools()
+                )
+
+                # Handle tool calls if any
+                if response.choices[0].message.tool_calls:
+                    tool_call = response.choices[0].message.tool_calls[0]
+                    if tool_call.function.name == 'calculate':
+                        args = json.loads(tool_call.function.arguments)
+                        expr = args.get('expression', '')
+                        try:
+                            result = eval(expr)
+                            answer = f'The result of {expr} is {result}'
+                        except:
+                            answer = 'Error calculating expression'
+                    else:
+                        answer = response.choices[0].message.content or 'No answer'
+                else:
+                    answer = response.choices[0].message.content or 'No answer'
+                sources = self.rag.get_sources() if self.needs_rag(query) else []
+
+            # Update memory
+            if self.session_id:
+                self.memory[self.session_id] = f'Q: {query}\nA: {answer}'
+
+            return QueryResponse(answer=answer, source=sources)
+        except Exception as e:
+            return QueryResponse(answer=f'Error: {str(e)}', source=[])

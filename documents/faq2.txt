@@ -1,0 +1,6 @@
+# Sample Product FAQ 2
+How to integrate with existing systems?
+
+Our product offers REST API and SDKs for Python, Java, and Node.js.
+Integration requires API key from dashboard.
+Support is available via email or chat.

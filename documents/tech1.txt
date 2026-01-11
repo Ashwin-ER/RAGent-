@@ -1,0 +1,7 @@
+# Sample Technical Documentation
+API Usage Guide
+
+To use the API, send a POST request to /ask with JSON payload.
+Required fields: query (string).
+Optional: session_id (string).
+Response includes answer and sources.

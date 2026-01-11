@@ -1,0 +1,7 @@
+# Sample Company Policy Document 1
+Company Vacation Policy
+
+Employees are entitled to 15 days of paid vacation per year.
+Vacation days accrue monthly and can be taken after 6 months of employment.
+Requests must be submitted at least 2 weeks in advance.
+Unused vacation days do not carry over to the next year.

@@ -1,0 +1,7 @@
+# Sample Company Policy Document 2
+Remote Work Policy
+
+Employees can work remotely up to 3 days per week.
+Remote work requires manager approval.
+Company provides equipment for remote setup.
+Internet costs are reimbursed up to $50 per month.

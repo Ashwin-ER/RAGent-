@@ -1,0 +1,6 @@
+# Sample Product FAQ
+What is our main product?
+
+Our main product is a cloud-based AI assistant that helps with document querying.
+It supports multiple formats including PDF and text.
+Pricing starts at $10 per month for basic plans.
